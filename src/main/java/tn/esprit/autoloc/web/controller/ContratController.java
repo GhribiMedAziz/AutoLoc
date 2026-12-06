@@ -47,6 +47,20 @@ public class ContratController {
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat introuvable pour la reservation : " + idReservation));
     }
 
+    @GetMapping("/by-client")
+    @Operation(summary = "Lister les contrats d'un client par nom et prenom", description = "Requete Keyword Spring Data JPA")
+    public List<ContratDTO> getContratsByClientNomAndPrenom(
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return contratService.findByClientNomAndPrenom(nom, prenom);
+    }
+
+    @GetMapping("/expirant-sous/{heures}")
+    @Operation(summary = "Lister les contrats arrivant a echeance sous N heures", description = "Requete JPQL (@Query)")
+    public List<ContratDTO> getContratsExpirantSousHeures(@PathVariable int heures) {
+        return contratService.findContratsExpirantSousHeures(heures);
+    }
+
     @PostMapping
     @Operation(summary = "Creer un contrat avec validation")
     public ResponseEntity<ContratDTO> createContrat(@Valid @RequestBody ContratDTO contratDTO) {

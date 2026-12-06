@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,7 @@ import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -50,6 +52,16 @@ public class ReservationController {
     @Operation(summary = "Lister les reservations par statut")
     public List<ReservationDTO> getReservationsByStatut(@PathVariable StatutReservation statut) {
         return reservationService.findByStatut(statut);
+    }
+
+    @GetMapping("/search")
+    @Operation(summary = "Reservations d'un client pour un vehicule entre deux dates de fin", description = "Requete Keyword triee par dateFin decroissante")
+    public List<ReservationDTO> searchReservations(
+            @RequestParam Long idClient,
+            @RequestParam Long idVehicule,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return reservationService.findByClientAndVehiculeAndDateFinBetween(idClient, idVehicule, dateDebut, dateFin);
     }
 
     @PostMapping

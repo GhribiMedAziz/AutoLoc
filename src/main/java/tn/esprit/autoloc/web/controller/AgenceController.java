@@ -15,11 +15,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -39,6 +42,20 @@ public class AgenceController {
     @ApiResponse(responseCode = "200", description = "Liste des agences recuperee avec succes")
     public List<AgenceDTO> getAllAgences() {
         return agenceService.findAll();
+    }
+
+    @GetMapping("/contrat-superieur")
+    @Operation(summary = "Agences ayant un contrat superieur a un montant", description = "Requete Keyword Spring Data JPA")
+    @ApiResponse(responseCode = "200", description = "Liste des agences filtrees recuperee")
+    public List<AgenceDTO> getAgencesAvecContratSuperieurA(@RequestParam BigDecimal montant) {
+        return agenceService.findAgencesAvecContratMontantSuperieurA(montant);
+    }
+
+    @GetMapping("/chiffre-affaires")
+    @Operation(summary = "Chiffre d'affaires par agence", description = "Requete JPQL calculant la somme des montants des contrats par agence")
+    @ApiResponse(responseCode = "200", description = "Statistiques de chiffre d'affaires recuperees")
+    public List<ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return agenceService.getChiffreAffairesParAgence();
     }
 
     @GetMapping("/{id}")

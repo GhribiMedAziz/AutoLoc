@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IClientService;
 import tn.esprit.autoloc.web.dto.ClientDTO;
+import tn.esprit.autoloc.web.dto.ClientTopDTO;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
 import java.util.List;
@@ -40,6 +41,13 @@ public class ClientController {
     @ApiResponse(responseCode = "200", description = "Liste des clients recuperee avec succes")
     public List<ClientDTO> getAllClients() {
         return clientService.findAll();
+    }
+
+    @GetMapping("/top5")
+    @Operation(summary = "Top 5 des clients par nombre de reservations", description = "Requete JPQL avec pagination Top 5")
+    @ApiResponse(responseCode = "200", description = "Top 5 des clients recupere avec succes")
+    public List<ClientTopDTO> getTop5Clients() {
+        return clientService.findTop5ClientsByReservations();
     }
 
     @GetMapping("/{id}")

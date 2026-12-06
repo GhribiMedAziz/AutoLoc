@@ -8,6 +8,8 @@ import tn.esprit.autoloc.mapper.ContratMapper;
 import tn.esprit.autoloc.repository.ContratRepository;
 import tn.esprit.autoloc.web.dto.ContratDTO;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -56,5 +58,27 @@ public class ContratServiceImpl implements IContratService {
     public Optional<ContratDTO> findByReservationId(Long idReservation) {
         return contratRepository.findByReservationIdReservation(idReservation)
                 .map(contratMapper::toDto);
+    }
+
+    @Override
+    public List<ContratDTO> findByClientNomAndPrenom(String nom, String prenom) {
+        return contratRepository
+                .findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(nom, prenom)
+                .stream()
+                .map(contratMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<ContratDTO> findContratsExpirantSousHeures(int heures) {
+        if (heures < 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit etre positif ou nul");
+        }
+        LocalDate aujourdHui = LocalDate.now();
+        LocalDate dateLimite = LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratRepository.findContratsExpirantEntre(aujourdHui, dateLimite)
+                .stream()
+                .map(contratMapper::toDto)
+                .toList();
     }
 }

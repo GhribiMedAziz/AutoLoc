@@ -16,4 +16,8 @@ public interface IContratService {
     void deleteById(Long id);
 
     Optional<ContratDTO> findByReservationId(Long idReservation);
+
+    List<ContratDTO> findByClientNomAndPrenom(String nom, String prenom);
+
+    List<ContratDTO> findContratsExpirantSousHeures(int heures);
 }

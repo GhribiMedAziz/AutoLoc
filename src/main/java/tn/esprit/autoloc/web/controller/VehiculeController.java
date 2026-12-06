@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -15,11 +16,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 import tn.esprit.autoloc.web.dto.VehiculeDTO;
 import tn.esprit.autoloc.web.exception.ResourceNotFoundException;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -39,6 +43,17 @@ public class VehiculeController {
     @ApiResponse(responseCode = "200", description = "Liste des vehicules recuperee avec succes")
     public List<VehiculeDTO> getAllVehicules() {
         return vehiculeService.findAll();
+    }
+
+    @GetMapping("/disponibles")
+    @Operation(summary = "Rechercher les vehicules disponibles", description = "Requete JPQL : vehicules disponibles par ville, categorie et periode sans reservation chevauchante")
+    @ApiResponse(responseCode = "200", description = "Liste des vehicules disponibles recuperee")
+    public List<VehiculeDTO> getAvailableVehicules(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
+        return vehiculeService.findAvailableVehicules(ville, categorie, dateDebut, dateFin);
     }
 
     @GetMapping("/{id}")

@@ -7,7 +7,9 @@ import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.mapper.AgenceMapper;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.web.dto.AgenceDTO;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,5 +52,18 @@ public class AgenceServiceImpl implements IAgenceService {
     @Transactional
     public void deleteById(Long id) {
         agenceRepository.deleteById(id);
+    }
+
+    @Override
+    public List<AgenceDTO> findAgencesAvecContratMontantSuperieurA(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant)
+                .stream()
+                .map(agenceMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return agenceRepository.getChiffreAffairesParAgence();
     }
 }

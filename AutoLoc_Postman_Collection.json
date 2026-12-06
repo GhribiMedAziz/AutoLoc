@@ -361,6 +361,114 @@
           }
         }
       ]
+    },
+    {
+      "name": "5. Requetes Keyword & JPQL",
+      "item": [
+        {
+          "name": "[Keyword 1] Contrats d'un client par nom et prenom",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/by-client?nom=Ben Ali&prenom=Sami",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contrats", "by-client"],
+              "query": [
+                { "key": "nom", "value": "Ben Ali" },
+                { "key": "prenom", "value": "Sami" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "[Keyword 2] Reservations client & vehicule par dateFin (DESC)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reservations/search?idClient=1&idVehicule=1&dateDebut=2026-12-01&dateFin=2026-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reservations", "search"],
+              "query": [
+                { "key": "idClient", "value": "1" },
+                { "key": "idVehicule", "value": "1" },
+                { "key": "dateDebut", "value": "2026-12-01" },
+                { "key": "dateFin", "value": "2026-12-31" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "[Keyword 3] Agences avec contrat > montant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/contrat-superieur?montant=600",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agences", "contrat-superieur"],
+              "query": [
+                { "key": "montant", "value": "600" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "[JPQL 1] Vehicules disponibles (ville, categorie, periode)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicules/disponibles?ville=Tunis&categorie=BERLINE&dateDebut=2026-12-10&dateFin=2026-12-12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicules", "disponibles"],
+              "query": [
+                { "key": "ville", "value": "Tunis" },
+                { "key": "categorie", "value": "BERLINE" },
+                { "key": "dateDebut", "value": "2026-12-10" },
+                { "key": "dateFin", "value": "2026-12-12" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "[JPQL 2] Chiffre d'affaires par agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agences/chiffre-affaires",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agences", "chiffre-affaires"]
+            }
+          }
+        },
+        {
+          "name": "[JPQL 3] Contrats arrivant a echeance sous N heures",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contrats/expirant-sous/48",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contrats", "expirant-sous", "48"]
+            }
+          }
+        },
+        {
+          "name": "[JPQL 4] Top 5 clients par nombre de reservations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/top5",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "top5"]
+            }
+          }
+        }
+      ]
     }
   ]
 }

@@ -13,6 +13,7 @@ import tn.esprit.autoloc.repository.ReservationRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 import tn.esprit.autoloc.web.dto.ReservationDTO;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -91,6 +92,17 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public List<ReservationDTO> findByStatut(StatutReservation statut) {
         return reservationRepository.findByStatut(statut)
+                .stream()
+                .map(reservationMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    public List<ReservationDTO> findByClientAndVehiculeAndDateFinBetween(
+            Long idClient, Long idVehicule, LocalDate dateDebut, LocalDate dateFin) {
+        return reservationRepository
+                .findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        idClient, idVehicule, dateDebut, dateFin)
                 .stream()
                 .map(reservationMapper::toDto)
                 .toList();
